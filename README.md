@@ -64,7 +64,6 @@ src/
     -A simple architecture was chosen to match the scope of the task and keep the codebase easy to understand and maintain.
     - My idea is to keep it simple. In this case, there is no need for state management with props or composables; I think it would be overengineering.
     - More unit test for calculators and helpers, integration, and end-to-end tests could be added to fully cover user journeys.
-    - Note : The optional mutation was not implemented, as it was outside the core scope of the task.
 
 
 
