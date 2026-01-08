@@ -11,6 +11,23 @@ import { fileURLToPath, URL } from 'node:url'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      // IMPORTANT: Call the endpoint via /q (same-origin) from the browser.
+      // Vite forwards it to https://hypofriend.de/q to avoid CORS blocks in local dev.
+      '/q': {
+        target: 'https://hypofriend.de',
+        changeOrigin: true,
+        secure: true,
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq) => {
+            proxyReq.setHeader('origin', 'https://hypofriend.de')
+            proxyReq.setHeader('referer', 'https://hypofriend.de/')
+          })
+        }
+      }
+    }
+  },
   plugins: [
     VueRouter({
       dts: 'src/typed-router.d.ts',
@@ -21,13 +38,11 @@ export default defineConfig({
     // https://github.com/vuetifyjs/vuetify-loader/tree/master/packages/vite-plugin#readme
     Vuetify({
       autoImport: true,
-      styles: {
-        configFile: 'src/styles/settings.scss',
-      },
     }),
     Components({
       dts: 'src/components.d.ts',
     }),
+
     Fonts({
       fontsource: {
         families: [
@@ -64,7 +79,5 @@ export default defineConfig({
       '.vue',
     ],
   },
-  server: {
-    port: 3000,
-  },
+
 })
